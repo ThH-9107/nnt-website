@@ -136,7 +136,7 @@ Recommendation: do **not** put phone number publicly unless Thanh specifically w
 
 ## 11. CV / résumé version linked on site
 
-Updated October 16, 2026: Thanh requested the Google Drive viewer at `https://drive.google.com/file/d/1HIv2TwP5ZoX6nKdGstQ1LXpXr6HPol9g/view?usp=sharing`. All website résumé placements use it through `resumePdf` and `ResumeLink`. The final two-page PDF supplied October 15 remains archived at `public/resume-nguyen-ngoc-thanh.pdf`. Drive sharing permissions could not be verified through the available web tool.
+Updated November 5, 2026: Thanh requested the Google Drive viewer at `https://drive.google.com/file/d/1th9IWPs1TpCtFpvPYHLceJNSLnuwi8pe/view?usp=sharing`, superseding the October 16 viewer. All website résumé placements use it through `resumePdf` and `ResumeLink`. The final two-page PDF supplied October 15 remains archived at `public/resume-nguyen-ngoc-thanh.pdf`.
 
 This resolves the linked version only. Differences between résumé claims and other primary evidence still need to be reconciled before changing website copy.
 

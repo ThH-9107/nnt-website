@@ -148,6 +148,8 @@ Include the verified SAT/AP text records before the selected honors; full report
 
 ### G. Contact / Footer
 
+November 5 update: the contextual MoleBio, Hoa Yên, FRC, and Cái Răng outbound project links are also available under footer Contact; BaLi’S sponsor recognition remains inside the Hoa Yên story.
+
 ## 4. Project-story architecture
 
 Normal homepage browsing should open project stories as large editorial overlays / route-aware drawers.
