@@ -287,6 +287,14 @@ export const photos = {
     "caption": "The wider view of the Hoa Chi performance and its audience.",
     "alt": "A wide view of the Hoa Chi performance in a school gymnasium with rows of audience members."
   },
+  "khucNguyetCaEncounter": {
+    "src": "/images/creative/khuc-nguyet-ca/onstage-encounter.webp",
+    "width": 1600,
+    "height": 1067,
+    "title": "An encounter onstage",
+    "caption": "",
+    "alt": "Thương Long in a dragon costume faces a performer with white feathered sleeves as they sit in a pool of stage light."
+  },
   "creativePoster": {
     "src": "/images/selected/cao-van-lau-production-poster.webp",
     "width": 1587,

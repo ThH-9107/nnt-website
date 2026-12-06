@@ -64,6 +64,34 @@ export type CreativeProduction = {
 // Dragon audio and subtitle files have not been supplied.
 export const creativeProductions: CreativeProduction[] = [
   {
+    id: "hoa-chi",
+    title: "Hỏa Chí",
+    label: "November 2025 · Fantasy House",
+    status: "performed",
+    roles: "Main Antagonist · Audition-selected",
+    paragraphs: [
+      "More than a month of after-school rehearsals, a cast of around fifty to sixty people, and an unexpected discovery: apparently, I could sing.",
+      "The vocal rehearsals became some of my favorite moments of Hỏa Chí. Between practicing songs and experimenting with my voice, there was also a dragon that needed a voiceover. Apparently, mine would do.",
+      "Staying after school could be tiring, but it was very fun knowing that everyone was trying their best. The production was much bigger than any one role; dozens of us were working toward the same performance.",
+      "We eventually performed before more than 1,000 students, teachers, and staff, and Fantasy House placed first among the four Houses. Looking back, though, it is those afternoons of singing, rehearsing, and figuring things out together that I remember most fondly.",
+    ],
+    photographs: [
+      { image: photos.hoaChiPreparation, treatment: "preparation" },
+      { image: photos.creativeAudience, treatment: "performance" },
+    ],
+    recordings: [{
+      kind: "video",
+      id: "vocal-rehearsal",
+      title: "Vocal rehearsal",
+      src: "https://res.cloudinary.com/m6yc0cyk/video/upload/c_limit,w_960/q_auto/f_auto/v1792830094/practice.mp4",
+      poster: "https://res.cloudinary.com/m6yc0cyk/video/upload/so_2,c_limit,w_960/q_auto/v1792830094/practice.jpg",
+      width: 540,
+      height: 960,
+      languageLabel: "Vietnamese",
+      afterParagraph: 2,
+    }],
+  },
+  {
     id: "khuc-nguyet-ca",
     title: "Khúc Nguyệt Ca",
     label: "Fantasy House · 2026",
@@ -104,14 +132,7 @@ export const creativeProductions: CreativeProduction[] = [
     photographs: [
       {
         treatment: "performance",
-        image: {
-          src: "/images/creative/khuc-nguyet-ca/onstage-encounter.webp",
-          width: 1600,
-          height: 1067,
-          title: "An encounter onstage",
-          caption: "",
-          alt: "Thương Long in a dragon costume faces a performer with white feathered sleeves as they sit in a pool of stage light.",
-        },
+        image: photos.khucNguyetCaEncounter,
       },
       {
         treatment: "performance",
@@ -163,34 +184,6 @@ export const creativeProductions: CreativeProduction[] = [
       description: "1919 · Vietnamese · Public reading copy",
       language: "Vietnamese",
     },
-  },
-  {
-    id: "hoa-chi",
-    title: "Hỏa Chí",
-    label: "November 2025 · Fantasy House",
-    status: "performed",
-    roles: "Main Antagonist · Audition-selected",
-    paragraphs: [
-      "More than a month of after-school rehearsals, a cast of around fifty to sixty people, and an unexpected discovery: apparently, I could sing.",
-      "The vocal rehearsals became some of my favorite moments of Hỏa Chí. Between practicing songs and experimenting with my voice, there was also a dragon that needed a voiceover. Apparently, mine would do.",
-      "Staying after school could be tiring, but it was very fun knowing that everyone was trying their best. The production was much bigger than any one role; dozens of us were working toward the same performance.",
-      "We eventually performed before more than 1,000 students, teachers, and staff, and Fantasy House placed first among the four Houses. Looking back, though, it is those afternoons of singing, rehearsing, and figuring things out together that I remember most fondly.",
-    ],
-    photographs: [
-      { image: photos.hoaChiPreparation, treatment: "preparation" },
-      { image: photos.creativeAudience, treatment: "performance" },
-    ],
-    recordings: [{
-      kind: "video",
-      id: "vocal-rehearsal",
-      title: "Vocal rehearsal",
-      src: "https://res.cloudinary.com/m6yc0cyk/video/upload/c_limit,w_960/q_auto/f_auto/v1792830094/practice.mp4",
-      poster: "https://res.cloudinary.com/m6yc0cyk/video/upload/so_2,c_limit,w_960/q_auto/v1792830094/practice.jpg",
-      width: 540,
-      height: 960,
-      languageLabel: "Vietnamese",
-      afterParagraph: 2,
-    }],
   },
   {
     id: "khoi-sac-27",
