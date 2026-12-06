@@ -5,6 +5,7 @@ import { photos } from "@/data/photography";
 import { creativeProductions, type CreativeProduction } from "@/data/creative-productions";
 import { StoryFigure } from "./StoryFigure";
 import { CreativeRecording } from "./CreativeRecording";
+import { CreativePhotoSlideshow } from "./CreativePhotoSlideshow";
 import { FromPageToStage } from "./FromPageToStage";
 import { creativeSerif } from "@/app/fonts";
 
@@ -57,16 +58,12 @@ function Production({ production, index, inOverlay }: { production: CreativeProd
       </section>
       {!!production.photographs?.length && <section aria-labelledby={`${production.id}-photos`}>
         <h4 id={`${production.id}-photos`}>Performance photographs</h4>
-        <div className="creative-stage-photographs">
-          {production.photographs.map(({ image }, index, photographs) => <StoryFigure
+        <CreativePhotoSlideshow id={`${production.id}-slides`} slides={production.photographs.map(({ image }) => <StoryFigure
             image={image}
             key={image.src}
             className="creative-production-photo"
-            sizes={index === photographs.length - 1
-              ? "(max-width: 620px) calc(100vw - 34px), (max-width: 1300px) 83vw, 1100px"
-              : "(max-width: 620px) calc(100vw - 34px), 48vw"}
-          />)}
-        </div>
+            sizes="(max-width: 620px) calc(100vw - 34px), (max-width: 1000px) 84vw, 840px"
+          />)} />
         {production.photoCredit && <p className="creative-photo-credit">{production.photoCredit}</p>}
       </section>}
     </div>}
