@@ -13,6 +13,7 @@ type RecordingBase = {
   // Use an actual optimized remote file URL, never a large original in /public.
   src: `https://${string}`;
   caption?: string;
+  durationLabel?: string;
   languageLabel: string;
   transcript?: CreativeDocument;
   // One-based paragraph number; omitted recordings follow the production story.
@@ -43,20 +44,100 @@ export type CreativeProduction = {
   status: "performed" | "in-preparation";
   roles: string;
   paragraphs: string[];
+  previousProduction?: { id: string; title: string };
+  teaser?: CreativeVideo;
+  story?: { introduction: string[]; fullSynopsis: string[] };
   photographs?: { image: PortfolioImage; treatment: "preparation" | "poster" | "performance" }[];
+  highlights?: CreativeVideo[];
+  fullPerformance?: { href: `https://${string}`; poster?: PortfolioImage };
   record?: string;
   evidence?: CreativeDocument[];
   script?: CreativeDocument;
   recordings?: CreativeRecording[];
 };
 
-// To add a production, append its verified story here. Optional photographs,
+// To add a production, include its verified story here. Optional photographs,
 // script, and recordings render only when real assets are supplied. A video
 // requires an optimized HTTPS URL, lightweight poster, and actual dimensions.
 // Subtitle/caption tracks and transcripts must contain authentic, reviewed text.
 // The Hỏa Chí rehearsal is hosted remotely; 1919 has a reviewed reading copy.
 // Dragon audio and subtitle files have not been supplied.
 export const creativeProductions: CreativeProduction[] = [
+  {
+    id: "khuc-nguyet-ca",
+    title: "Khúc Nguyệt Ca",
+    label: "Fantasy House · 2026",
+    status: "performed",
+    roles: "Lead Actor (Thương Long) · Teaser Production · Vocal & Dance Performance",
+    previousProduction: { id: "hoa-chi", title: "Hỏa Chí" },
+    paragraphs: [
+      "A year after lending my voice to a dragon in Hỏa Chí, I returned to the same world — this time, as one.",
+      "In Hỏa Chí I played the main antagonist. This time I played Thương Long, an elderly dragon whose past is marked by exile, loss, and an unresolved bond with his younger sister. He helps a young girl recognize a strength she’s never seen in herself, even as he faces the consequences of a past he can’t change.",
+      "There was more to playing Thương Long than dialogue. I sang a duet with Thương Lan, his younger sister, and joined the ensemble for the closing dance. I also helped make the teaser, which gave us a way to introduce the story before it reached the stage.",
+    ],
+    teaser: {
+      kind: "video",
+      id: "teaser",
+      title: "Khúc Nguyệt Ca teaser",
+      src: "https://res.cloudinary.com/m6yc0cyk/video/upload/c_limit,w_1280/q_auto/f_auto/v1796471157/TEASER_VNGHE_1.mp4",
+      poster: "/images/creative/khuc-nguyet-ca/teaser-poster.webp",
+      width: 888,
+      height: 480,
+      durationLabel: "1:26",
+      languageLabel: "Vietnamese",
+    },
+    story: {
+      introduction: [
+        "Following the events of Hỏa Chí, humans and dragons have learned to live alongside one another. As their village prepares for Long Nhân Vũ Hội, a festival celebrating this shared world, two siblings find themselves on very different paths.",
+        "Thiên Sơn is admired by the entire village, while his younger sister, Nguyệt Dao, struggles to escape the constant comparisons with her brother. After an accident during the festival preparations leads to public humiliation, she leaves the village and ventures into the forest.",
+        "There, an encounter with a mysterious dark force and an elderly dragon named Thương Long sets in motion a story of rejection, self-belief, sibling bonds, and the consequences of resentment.",
+      ],
+      fullSynopsis: [
+        "As the village prepares for Long Nhân Vũ Hội, Nguyệt Dao drops a tray of ceremonial offerings. Her brother Thiên Sơn and the other villagers criticize her harshly, once again comparing her with her brother.",
+        "Humiliated and resentful, Nguyệt Dao flees into the forest. There she encounters Hắc Tinh, a dark force that tries to turn her anger into a desire for revenge. Just as she is about to give in, an elderly dragon named Thương Long intervenes.",
+        "Thương Long was once expelled from the village after letting a criminal escape while protecting his younger sister. He has lived in isolation ever since. Seeing something of his own past in Nguyệt Dao, he helps her recognize abilities she already has and find the confidence to use them.",
+        "They return to find Hắc Tinh attacking the village. Thương Long confronts the dark force and strikes a fatal blow. Only then does he discover who Hắc Tinh really is: Thương Lan, his younger sister.",
+        "Like Nguyệt Dao, Thương Lan had been rejected by the villagers and fled into the forest. Resentment gradually consumed her until she became the force Thương Long had just fought. He helped Nguyệt Dao turn away from the path his sister took, but the truth comes too late to save Thương Lan.",
+        "The production closes with the village celebrating Long Nhân Vũ Hội.",
+      ],
+    },
+    photographs: [
+      {
+        treatment: "performance",
+        image: {
+          src: "/images/creative/khuc-nguyet-ca/onstage-encounter.webp",
+          width: 1600,
+          height: 1067,
+          title: "An encounter onstage",
+          caption: "",
+          alt: "Thương Long in a dragon costume faces a performer with white feathered sleeves as they sit in a pool of stage light.",
+        },
+      },
+      {
+        treatment: "performance",
+        image: {
+          src: "/images/creative/khuc-nguyet-ca/thuong-long.webp",
+          width: 1200,
+          height: 800,
+          title: "Thương Long",
+          caption: "",
+          alt: "Thương Long holds a microphone under a spotlight that casts the shadow of his dragon costume onto the wall.",
+        },
+      },
+      {
+        treatment: "performance",
+        image: {
+          src: "/images/creative/khuc-nguyet-ca/ensemble.webp",
+          width: 1200,
+          height: 800,
+          title: "The ensemble",
+          caption: "",
+          alt: "The ensemble raises blue fans beneath a projection of red and blue dragons, with the audience visible in front of the stage.",
+        },
+      },
+    ],
+    record: "Annual House Performance · Completed · Approximately 20 minutes",
+  },
   {
     id: "cao-van-lau",
     title: "The Beauty of Vietnamese Culture — 1919",

@@ -18,6 +18,28 @@
 .story-creative .creative-production-copy>p{font-size:18px;line-height:1.85;color:#c8d5cb;margin:0 0 23px}
 .story-creative .creative-production-copy>p:last-child{margin-bottom:0}
 .story-creative .creative-production-copy>.creative-production-lead{font-family:var(--creative-serif);font-size:clamp(23px,2.2vw,29px);line-height:1.5;letter-spacing:-.02em;color:#f0f0e6;margin-bottom:26px}
+.creative-previous-production{color:inherit;text-decoration:underline;text-decoration-color:#93ad9d;text-decoration-thickness:1px;text-underline-offset:.18em}
+.creative-previous-production:hover{text-decoration-color:currentColor}
+.creative-production-feature{gap:20px;margin-bottom:clamp(27px,4vw,50px)}
+.creative-production-feature .creative-production-copy{max-width:720px}
+.creative-production-editorial{gap:0;margin-top:clamp(30px,5vw,62px)}
+.creative-production-editorial>section+section{margin-top:clamp(30px,5vw,62px)}
+.creative-production-editorial h4{font-family:var(--creative-serif);font-weight:400;font-size:clamp(25px,2.8vw,37px);line-height:1.18;letter-spacing:-.025em;margin:0 0 20px}
+.creative-production-synopsis{border-block:1px solid #50675d;margin-top:27px}
+.creative-production-synopsis summary{padding:16px 0;color:#edf2e9;font-weight:600;cursor:pointer}
+.creative-production-synopsis summary::marker{color:#b3d0bd}
+.creative-production-synopsis summary small{margin-inline-start:10px;color:#a6bdaa;font-size:13px;font-weight:400}
+.creative-production-synopsis>div{padding:1px 0 8px}
+.story-creative .creative-production-synopsis p{font-size:16px;line-height:1.8;color:#c8d5cb;margin:0 0 18px}
+.creative-stage-photographs{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(0,1fr);gap:18px 22px;align-items:start;max-width:1100px}
+.creative-stage-photographs>figure:first-child{grid-row:span 2}
+.creative-stage-photographs>figure:only-child{grid-column:1/-1;max-width:740px}
+.creative-stage-photographs .story-figure-image{display:block}
+.creative-stage-photographs figcaption small:empty{display:none}
+.creative-production-editorial .creative-production-recordings{margin:0}
+.creative-full-performance>a{justify-self:start;color:#d3e4d5;text-decoration:underline;text-underline-offset:.22em}
+.creative-full-performance img{display:block;width:min(100%,260px);height:auto;margin-bottom:12px}
+.creative-full-performance>small{color:#a6bdaa;margin-top:8px}
 .creative-production[data-featured="true"] .creative-production-photographs{position:sticky;top:110px}
 .story-overlay .creative-production[data-featured="true"] .creative-production-photographs{top:25px}
 .creative-production-photographs{display:grid;grid-template-columns:minmax(0,1fr);gap:25px;min-width:0}
@@ -62,6 +84,8 @@
 .creative-recording-load-video{position:absolute;left:18px;bottom:18px;background:rgba(26,45,43,.95)}
 .creative-recording figcaption{font-size:15px;line-height:1.7;color:#c4d4c7;margin-top:14px}
 .creative-recording-language{display:block;font-size:12px;line-height:1.6;color:#a6bdaa;margin-top:7px}
+.creative-recording-teaser{width:min(100%,888px);padding-top:0;border-top:0}
+.creative-recording-teaser figcaption{margin-top:7px}
 .creative-recording-links{display:flex;flex-wrap:wrap;gap:12px 25px;margin-top:14px}
 .creative-recording-links>a{font-size:13px}
 .story-creative .creative-recording-fallback{font-size:16px;line-height:1.7;color:#d3e0d4;margin:0;padding:22px;background:#20362f}
@@ -98,6 +122,10 @@
  .story-creative .creative-production-copy>p{font-size:17px;line-height:1.8}
  .story-creative .creative-production-copy>.creative-production-lead{font-size:24px;line-height:1.5}
  .creative-production-photographs[data-count="2"]{gap:15px}
+ .creative-stage-photographs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+ .creative-stage-photographs>figure:first-child{grid-column:1/-1;grid-row:auto}
+ .creative-stage-photographs .story-image-open{top:8px;left:8px}
+ .creative-recording-teaser .creative-recording-load-video{left:12px;bottom:12px;min-height:44px;padding-inline:13px}
  .creative-production-photo-poster{margin-top:28px}
  .story-creative .creative-production-photo figcaption{font-size:12px;line-height:1.6}
  .story-creative .creative-production-photo figcaption strong{font-size:13px}
