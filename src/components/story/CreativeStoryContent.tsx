@@ -58,13 +58,16 @@ function Production({ production, index, inOverlay }: { production: CreativeProd
       {!!production.photographs?.length && <section aria-labelledby={`${production.id}-photos`}>
         <h4 id={`${production.id}-photos`}>Performance photographs</h4>
         <div className="creative-stage-photographs">
-          {production.photographs.map(({ image }, index) => <StoryFigure
+          {production.photographs.map(({ image }, index, photographs) => <StoryFigure
             image={image}
             key={image.src}
             className="creative-production-photo"
-            sizes={index === 0 ? "(max-width: 620px) calc(100vw - 34px), 54vw" : "(max-width: 620px) 46vw, 28vw"}
+            sizes={index === photographs.length - 1
+              ? "(max-width: 620px) calc(100vw - 34px), (max-width: 1300px) 83vw, 1100px"
+              : "(max-width: 620px) calc(100vw - 34px), 48vw"}
           />)}
         </div>
+        {production.photoCredit && <p className="creative-photo-credit">{production.photoCredit}</p>}
       </section>}
     </div>}
     {production.id === "cao-van-lau" && <FromPageToStage fullScript={production.script} />}
@@ -88,10 +91,9 @@ function Production({ production, index, inOverlay }: { production: CreativeProd
 
 export function CreativeStoryContent({ inOverlay = false }: { inOverlay?: boolean }) {
   const upcoming = creativeProductions.filter(production => production.status === "in-preparation");
-  const hero = { ...photos.khucNguyetCaEncounter, title: "Khúc Nguyệt Ca · 2026", caption: "Thương Long onstage with Fantasy House." };
 
   return <article className={`story story-creative ${creativeSerif.variable}`}>
-    <header className="story-creative-opening"><div><p className="story-kicker">05 / 05 · AUDIENCE <span aria-hidden="true">/</span> express</p><h1>Writing, directing,<br />and being someone else.</h1><p>There&apos;s something wonderful about bringing a story to life. Sometimes that means writing a script, directing a group of performers, or stepping into the spotlight as someone entirely different. Sometimes, it simply means laughing through rehearsals with friends.</p></div><StoryFigure image={hero} className="story-creative-hero" priority sizes="(max-width: 900px) 100vw, 60vw" /></header>
+    <header className="story-creative-opening"><div><p className="story-kicker">05 / 05 · AUDIENCE <span aria-hidden="true">/</span> express</p><h1>Writing, directing,<br />and being someone else.</h1><p>There&apos;s something wonderful about bringing a story to life. Sometimes that means writing a script, directing a group of performers, or stepping into the spotlight as someone entirely different. Sometimes, it simply means laughing through rehearsals with friends.</p></div><StoryFigure image={photos.khucNguyetCaArchiveHero} className="story-creative-hero" priority sizes="(max-width: 900px) 100vw, 60vw" /></header>
     <section className="creative-production-archive" aria-labelledby="creative-archive-title"><div className="story-section-heading"><span className="story-kicker">A personal performance archive</span><h2 id="creative-archive-title">On and behind the stage.</h2></div>{creativeProductions.map((production, index) => <Production key={production.id} production={production} index={index} inOverlay={inOverlay} />)}</section>
     <section className="story-creative-photo-essay"><div className="story-section-heading"><span className="story-kicker">Additional performance record</span><h2>The ensemble, and the room.</h2></div><div><StoryFigure image={photos.creativeFamilyScene} /><StoryFigure image={photos.creativeWide} /></div></section>
     <div className="story-creative-end">{upcoming.length > 0 && <span>In preparation: {upcoming.map(production => production.title).join(" · ")}.</span>}{!inOverlay && <Link href="/#inquiry-map">Return to the Inquiry Map ↗</Link>}</div>

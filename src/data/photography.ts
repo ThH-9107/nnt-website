@@ -295,6 +295,15 @@ export const photos = {
     "caption": "",
     "alt": "Thương Long in a dragon costume faces a performer with white feathered sleeves as they sit in a pool of stage light."
   },
+  "khucNguyetCaArchiveHero": {
+    "src": "/images/creative/khuc-nguyet-ca/archive-hero.webp",
+    "width": 1920,
+    "height": 1280,
+    "aspectRatio": "var(--creative-hero-ratio, 3 / 2)",
+    "title": "Khúc Nguyệt Ca · 2026",
+    "caption": "Photography by the school’s media team.",
+    "alt": "Two performers stand beyond a dark audience foreground while an enlarged shadow stretches across the wall to their left."
+  },
   "creativePoster": {
     "src": "/images/selected/cao-van-lau-production-poster.webp",
     "width": 1587,

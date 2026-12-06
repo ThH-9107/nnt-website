@@ -48,6 +48,7 @@ export type CreativeProduction = {
   teaser?: CreativeVideo;
   story?: { introduction: string[]; fullSynopsis: string[] };
   photographs?: { image: PortfolioImage; treatment: "preparation" | "poster" | "performance" }[];
+  photoCredit?: string;
   highlights?: CreativeVideo[];
   fullPerformance?: { href: `https://${string}`; poster?: PortfolioImage };
   record?: string;
@@ -108,7 +109,7 @@ export const creativeProductions: CreativeProduction[] = [
       id: "teaser",
       title: "Khúc Nguyệt Ca teaser",
       src: "https://res.cloudinary.com/m6yc0cyk/video/upload/c_limit,w_1280/q_auto/f_auto/v1796471157/TEASER_VNGHE_1.mp4",
-      poster: "/images/creative/khuc-nguyet-ca/teaser-poster.webp",
+      poster: "/images/creative/khuc-nguyet-ca/project-poster.webp",
       width: 888,
       height: 480,
       durationLabel: "1:26",
@@ -137,12 +138,45 @@ export const creativeProductions: CreativeProduction[] = [
       {
         treatment: "performance",
         image: {
-          src: "/images/creative/khuc-nguyet-ca/thuong-long.webp",
-          width: 1200,
-          height: 800,
-          title: "Thương Long",
+          src: "/images/creative/khuc-nguyet-ca/vocal-performance.webp",
+          width: 1450,
+          height: 967,
+          title: "Vocal performance",
           caption: "",
-          alt: "Thương Long holds a microphone under a spotlight that casts the shadow of his dragon costume onto the wall.",
+          alt: "A performer in a shimmering cloak sings into a microphone beside a dragon-costumed performer.",
+        },
+      },
+      {
+        treatment: "performance",
+        image: {
+          src: "/images/creative/khuc-nguyet-ca/ensemble-performance.webp",
+          width: 1500,
+          height: 1000,
+          title: "The ensemble in motion",
+          caption: "",
+          alt: "Performers with blue fans surround the dragon-costumed figure in a pool of stage light.",
+        },
+      },
+      {
+        treatment: "performance",
+        image: {
+          src: "/images/creative/khuc-nguyet-ca/dramatic-moment.webp",
+          width: 1500,
+          height: 1000,
+          title: "A dramatic moment",
+          caption: "",
+          alt: "A dragon-costumed performer stands beside a lowered figure as the audience watches from the side.",
+        },
+      },
+      {
+        treatment: "performance",
+        image: {
+          src: "/images/creative/khuc-nguyet-ca/character-spotlight.webp",
+          width: 1450,
+          height: 967,
+          title: "The dragon in the spotlight",
+          caption: "",
+          alt: "A performer with a red dragon head stands beside a kneeling figure in a silver cloak.",
         },
       },
       {
@@ -151,12 +185,24 @@ export const creativeProductions: CreativeProduction[] = [
           src: "/images/creative/khuc-nguyet-ca/ensemble.webp",
           width: 1200,
           height: 800,
-          title: "The ensemble",
+          title: "Ensemble choreography",
           caption: "",
           alt: "The ensemble raises blue fans beneath a projection of red and blue dragons, with the audience visible in front of the stage.",
         },
       },
+      {
+        treatment: "performance",
+        image: {
+          src: "/images/creative/khuc-nguyet-ca/closing-gallery.webp",
+          width: 1800,
+          height: 1200,
+          title: "The stage and the audience",
+          caption: "",
+          alt: "A wide view of the audience and the ensemble arranged beneath a projection of two dragons.",
+        },
+      },
     ],
+    photoCredit: "Photography by the school’s media team.",
     record: "Annual House Performance · Completed · Approximately 20 minutes",
   },
   {
