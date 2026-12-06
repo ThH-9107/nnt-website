@@ -14,14 +14,16 @@ function ProductionText({ text }: { text: string }) {
 }
 
 function Production({ production, index, inOverlay }: { production: CreativeProduction; index: number; inOverlay: boolean }) {
-  const { previousProduction, teaser, story, fullPerformance } = production;
+  const { previousProduction, teaser, story, reflectionPhoto, fullPerformance } = production;
+  const groupRehearsal = production.id === "hoa-chi";
   const [lead = "", ...reflection] = production.paragraphs;
+  const bodyParagraphs = teaser ? reflection : production.paragraphs;
   const previousTitleIndex = previousProduction ? lead.indexOf(previousProduction.title) : -1;
   const inlineRecordings = production.recordings?.filter(({ afterParagraph }) => afterParagraph !== undefined && Number.isInteger(afterParagraph) && afterParagraph > 0 && afterParagraph <= production.paragraphs.length) ?? [];
   const trailingRecordings = production.recordings?.filter(recording => !inlineRecordings.includes(recording)) ?? [];
-  const photoSizes = production.id === "hoa-chi" ? "(max-width: 900px) 90vw, 40vw" : "(max-width: 900px) 90vw, 35vw";
+  const photoSizes = "(max-width: 620px) calc(100vw - 34px), (max-width: 900px) 82vw, 42vw";
 
-  return <section className="creative-production" id={production.id} data-status={production.status} data-featured={production.id === "cao-van-lau"} aria-labelledby={`${production.id}-title`}>
+  return <section className="creative-production" id={production.id} data-status={production.status} aria-labelledby={`${production.id}-title`}>
     <header className="creative-production-heading"><span className="creative-production-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><div><p className="story-kicker">{production.label}</p><h3 id={`${production.id}-title`} lang={story ? "vi" : undefined}>{production.title}</h3><p className="creative-production-roles">{production.roles}</p></div></header>
     {teaser && <div className="creative-production-body creative-production-feature">
       <div className="creative-production-copy">
@@ -37,17 +39,40 @@ function Production({ production, index, inOverlay }: { production: CreativeProd
       </div>
       <CreativeRecording recording={teaser} productionId={production.id} teaser />
     </div>}
-    <div className="creative-production-body" data-with-images={!story && Boolean(production.photographs?.length)}>
-      <div className="creative-production-copy">{(teaser ? reflection : production.paragraphs).map((paragraph, index) => {
+    <div className={`creative-production-body${groupRehearsal ? " creative-production-rehearsal" : ""}`} data-with-images={Boolean(reflectionPhoto || (!story && production.photographs?.length))}>
+      <div className="creative-production-copy">{(groupRehearsal ? bodyParagraphs.slice(0, -1) : bodyParagraphs).map((paragraph, index) => {
         const paragraphIndex = teaser ? index + 1 : index;
         return <Fragment key={paragraph}>
           <p className={paragraphIndex === 0 ? "creative-production-lead" : undefined}><ProductionText text={paragraph} /></p>
-          {inlineRecordings.filter(recording => recording.afterParagraph === paragraphIndex + 1).map(recording => <CreativeRecording key={recording.id} recording={recording} productionId={production.id} />)}
+          {!groupRehearsal && inlineRecordings.filter(recording => recording.afterParagraph === paragraphIndex + 1).map(recording => <CreativeRecording key={recording.id} recording={recording} productionId={production.id} />)}
         </Fragment>;
       })}</div>
-      {!story && !!production.photographs?.length && <div className="creative-production-photographs" data-count={production.photographs.length}>{production.photographs.map(({ image, treatment }) => <StoryFigure image={image} key={image.src} className={`creative-production-photo creative-production-photo-${treatment}`} sizes={photoSizes} />)}</div>}
+      {reflectionPhoto && <StoryFigure image={reflectionPhoto} className="creative-production-photo" sizes={photoSizes} />}
+      {groupRehearsal && <>
+        <div className="creative-rehearsal-media">
+          {inlineRecordings.map(recording => <CreativeRecording key={recording.id} recording={recording} productionId={production.id} compact />)}
+          {production.photographs?.filter(({ treatment }) => treatment === "preparation").map(({ image }) => <StoryFigure
+            image={image}
+            key={image.src}
+            className="creative-production-photo creative-production-photo-preparation"
+            sizes="(max-width: 620px) 46vw, 212px"
+          />)}
+        </div>
+        <div className="creative-production-copy"><p>{bodyParagraphs.at(-1)}</p></div>
+        <div className="creative-rehearsal-performance">
+          {production.photographs?.filter(({ treatment }) => treatment !== "preparation").map(({ image }) => <StoryFigure image={image} key={image.src} className="creative-production-photo" sizes={photoSizes} />)}
+        </div>
+      </>}
+      {!groupRehearsal && !story && !!production.photographs?.length && <div className="creative-production-photographs">
+        {production.photographs.map(({ image, treatment }) => <StoryFigure
+          image={image}
+          key={image.src}
+          className={`creative-production-photo creative-production-photo-${treatment}`}
+          sizes={photoSizes}
+        />)}
+      </div>}
     </div>
-    {story && <div className="creative-production-body creative-production-editorial">
+    {story && <div className="creative-production-body creative-production-editorial" data-with-images={Boolean(production.photographs?.length)}>
       <section className="creative-production-copy" aria-labelledby={`${production.id}-world`}>
         <h4 id={`${production.id}-world`}>The World of <span lang="vi">{production.title}</span></h4>
         {story.introduction.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
@@ -56,13 +81,13 @@ function Production({ production, index, inOverlay }: { production: CreativeProd
           <div>{story.fullSynopsis.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
         </details>
       </section>
-      {!!production.photographs?.length && <section aria-labelledby={`${production.id}-photos`}>
+      {!!production.photographs?.length && <section className="creative-production-gallery" aria-labelledby={`${production.id}-photos`}>
         <h4 id={`${production.id}-photos`}>Performance photographs</h4>
         <CreativePhotoSlideshow id={`${production.id}-slides`} slides={production.photographs.map(({ image }) => <StoryFigure
             image={image}
             key={image.src}
             className="creative-production-photo"
-            sizes="(max-width: 620px) calc(100vw - 34px), (max-width: 1000px) 84vw, 840px"
+            sizes={photoSizes}
           />)} />
         {production.photoCredit && <p className="creative-photo-credit">{production.photoCredit}</p>}
       </section>}

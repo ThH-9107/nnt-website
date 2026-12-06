@@ -47,6 +47,7 @@ export type CreativeProduction = {
   previousProduction?: { id: string; title: string };
   teaser?: CreativeVideo;
   story?: { introduction: string[]; fullSynopsis: string[] };
+  reflectionPhoto?: PortfolioImage;
   photographs?: { image: PortfolioImage; treatment: "preparation" | "poster" | "performance" }[];
   photoCredit?: string;
   highlights?: CreativeVideo[];
@@ -130,11 +131,8 @@ export const creativeProductions: CreativeProduction[] = [
         "The production closes with the village celebrating Long Nhân Vũ Hội.",
       ],
     },
+    reflectionPhoto: photos.khucNguyetCaEncounter,
     photographs: [
-      {
-        treatment: "performance",
-        image: photos.khucNguyetCaEncounter,
-      },
       {
         treatment: "performance",
         image: {

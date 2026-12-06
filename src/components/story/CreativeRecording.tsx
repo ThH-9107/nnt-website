@@ -11,7 +11,7 @@ function pauseOtherRecordings(player: HTMLMediaElement) {
   });
 }
 
-export function CreativeRecording({ recording, productionId, teaser = false }: { recording: Recording; productionId: string; teaser?: boolean }) {
+export function CreativeRecording({ recording, productionId, teaser = false, compact = false }: { recording: Recording; productionId: string; teaser?: boolean; compact?: boolean }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const playerRef = useRef<HTMLMediaElement | null>(null);
@@ -30,8 +30,8 @@ export function CreativeRecording({ recording, productionId, teaser = false }: {
     });
   }
 
-  return <figure className={`creative-recording creative-recording-${recording.kind}${teaser ? " creative-recording-teaser" : ""}`}>
-    {!teaser && <div className="creative-recording-heading"><span className="story-kicker">{recording.kind === "video" ? recording.afterParagraph ? "Rehearsal recording" : "Performance recording" : "Voice recording"}</span><h4>{recording.title}</h4></div>}
+  return <figure className={`creative-recording creative-recording-${recording.kind}${teaser ? " creative-recording-teaser" : ""}${compact ? " creative-recording-compact" : ""}`}>
+    {!teaser && !compact && <div className="creative-recording-heading"><span className="story-kicker">{recording.kind === "video" ? recording.afterParagraph ? "Rehearsal recording" : "Performance recording" : "Voice recording"}</span><h4>{recording.title}</h4></div>}
     <div id={playerId} className="creative-recording-frame" style={recording.kind === "video" && !failed ? { aspectRatio: `${recording.width} / ${recording.height}`, maxWidth: `${650 * recording.width / recording.height}px` } : undefined}>
       {!loaded && (recording.kind === "video" ? <div className="creative-recording-poster" style={teaser ? { aspectRatio: `${recording.width} / ${recording.height}` } : undefined}>
         <Image src={recording.poster} alt="" fill={teaser} width={teaser ? undefined : recording.width} height={teaser ? undefined : recording.height} unoptimized={recording.poster.startsWith("https://res.cloudinary.com/")} sizes={teaser ? "(max-width: 620px) calc(100vw - 34px), (max-width: 1000px) 84vw, 888px" : "(max-width: 900px) 90vw, 50vw"} />
@@ -58,6 +58,7 @@ export function CreativeRecording({ recording, productionId, teaser = false }: {
       {failed && <p className="creative-recording-fallback" role="status">This recording could not be loaded. You can try opening the file using the link below.</p>}
     </div>
     <figcaption id={captionId}>
+      {compact && <strong>{recording.title}</strong>}
       {recording.caption}
       <span className="creative-recording-language">{recording.durationLabel ?? "Original audio"} · {recording.languageLabel}</span>
       {(!teaser || failed || recording.transcript) && <span className="creative-recording-links">

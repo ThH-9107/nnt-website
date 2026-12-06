@@ -1,9 +1,9 @@
 /* A small script archive inside the existing dark creative story. */
-.page-to-stage{margin:48px 0 0 79px;padding:32px 0 0;border-top:1px solid #50675d;min-width:0;scroll-margin-top:110px}
+.page-to-stage{margin:34px 0 0 var(--creative-inset);padding:24px 0 0;border-top:1px solid #50675d;min-width:0;scroll-margin-top:18px}
 .page-to-stage-heading{max-width:850px;margin-bottom:30px}
 .page-to-stage-heading .story-kicker{margin-bottom:16px}
 .story-creative .page-to-stage-heading h4{font-family:var(--creative-serif);font-size:clamp(28px,2.8vw,39px);line-height:1.25;font-weight:400;letter-spacing:normal;margin:0;color:#f0f0e6}
-.page-to-stage-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:6%;align-items:start}
+.page-to-stage-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:var(--creative-column-gap);align-items:start}
 .page-to-stage-synopsis{min-width:0;max-width:440px}
 .story-creative .page-to-stage-index{font-size:11px;line-height:1.5;text-transform:uppercase;letter-spacing:.12em;color:#adc6b4;margin:0 0 17px}
 .story-creative .page-to-stage-synopsis h5{font-family:var(--creative-serif);font-size:27px;line-height:1.25;font-weight:400;letter-spacing:normal;margin:0 0 17px;color:#e3eadd}
@@ -43,6 +43,6 @@
 .page-to-stage-preparation-portrait{max-width:350px}
 .page-to-stage-preparation .story-figure-image img{object-fit:contain!important}
 .story-creative .page-to-stage-preparation figcaption{font-size:13px;line-height:1.7;color:#bdd0c1}
-@media(max-width:1100px){.page-to-stage{margin-left:58px}.page-to-stage-grid{gap:5%;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr)}.page-to-stage-script{padding:25px}}
+@media(max-width:1100px){.page-to-stage-grid{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr)}.page-to-stage-script{padding:25px}}
 @media(max-width:900px){.page-to-stage-grid{grid-template-columns:minmax(0,1fr);gap:30px}.page-to-stage-synopsis{max-width:660px}.page-to-stage-script{max-width:760px}.page-to-stage-heading{margin-bottom:25px}.story-creative .stage-script-dialogue>p{font-size:26px}}
 @media(max-width:620px){.page-to-stage{margin:35px 0 0;padding-top:27px}.story-creative .page-to-stage-heading h4{font-size:29px}.page-to-stage-script{padding:23px 19px}.story-creative .stage-script-header h5,.story-creative .page-to-stage-synopsis h5{font-size:26px}.story-creative .stage-script-dialogue>p{font-size:23px;line-height:1.55}.story-creative .stage-script-version>p{font-size:16px;line-height:1.8}.stage-script-dialogue{padding-left:13px}.stage-script-languages{gap:22px}.page-to-stage-preparation{margin-bottom:26px}}
